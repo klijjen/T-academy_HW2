@@ -1,6 +1,7 @@
 package academy.maze.generator;
 
 import academy.maze.dto.CellType;
+import academy.maze.dto.Direction;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
 import java.util.ArrayList;
@@ -8,12 +9,14 @@ import java.util.List;
 import static academy.maze.dto.Point.createPoint;
 import static academy.maze.dto.Point.sumOfVal;
 import static academy.maze.dto.Point.sumOfValAndHalf;
+import static academy.maze.utils.MazeUtils.createStartAndEnd;
+import static academy.maze.utils.MazeUtils.validateDimensions;
 
 public class PrimGenerator implements Generator {
 
     @Override
     public Maze generate(int width, int height) {
-        Generator.validateDimensions(width, height);
+        validateDimensions(width, height);
 
         Maze maze = new Maze(width, height);
 
@@ -43,9 +46,9 @@ public class PrimGenerator implements Generator {
     }
 
     private void addFrontiers(Point point, Maze maze, List<Edge> frontiers) {
-        for (Point dir : DIRECTIONS) {
-            Point cell = sumOfVal(point, dir);
-            Point wall = sumOfValAndHalf(point, dir);
+        for (Direction dir : getDirections()) {
+            Point cell = sumOfVal(point, dir.toPoint());
+            Point wall = sumOfValAndHalf(point, dir.toPoint());
 
             if (maze.isValidPosition(cell) &&
                 maze.getCell(cell.x(), cell.y()) == CellType.WALL) {

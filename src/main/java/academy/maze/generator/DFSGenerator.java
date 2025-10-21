@@ -1,6 +1,7 @@
 package academy.maze.generator;
 
 import academy.maze.dto.CellType;
+import academy.maze.dto.Direction;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
 import java.util.ArrayList;
@@ -10,12 +11,14 @@ import java.util.Random;
 import static academy.maze.dto.Point.createPoint;
 import static academy.maze.dto.Point.halfOfVal;
 import static academy.maze.dto.Point.sumOfVal;
+import static academy.maze.utils.MazeUtils.createStartAndEnd;
+import static academy.maze.utils.MazeUtils.validateDimensions;
 
 public class DFSGenerator implements Generator {
 
     @Override
     public Maze generate(int width, int height) {
-        Generator.validateDimensions(width, height);
+        validateDimensions(width, height);
 
         Maze maze = new Maze(width, height);
         Point start = createPoint(1, 1);
@@ -44,8 +47,8 @@ public class DFSGenerator implements Generator {
 
     private List<Point> getUnvisitedNeighbors(Point point, Maze maze) {
         List<Point> neighbors = new ArrayList<>();
-        for (Point dir : DIRECTIONS) {
-            Point neighbor = sumOfVal(point, dir);
+        for (Direction dir : getDirections()) {
+            Point neighbor = sumOfVal(point, dir.toPoint());
             if (maze.isValidPosition(neighbor) && maze.getCell(neighbor) == CellType.WALL) {
                 neighbors.add(neighbor);
             }
