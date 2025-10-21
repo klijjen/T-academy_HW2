@@ -16,7 +16,7 @@ public class DFSGenerator implements Generator {
 
     @Override
     public Maze generate(int width, int height) {
-        validateDimensions(width, height);
+        Generator.validateDimensions(width, height);
 
         Maze maze = new Maze(width, height);
         int startX = 1;
@@ -55,32 +55,4 @@ public class DFSGenerator implements Generator {
         return neighbors;
     }
 
-    private void createEntranceAndExit(Maze maze) {
-        maze.setCell(1, 1, CellType.START);
-
-        int exitX = maze.width() - 2;
-        int exitY = maze.height() - 1;
-        if (exitX > 0 && exitY > 0) {
-            maze.setCell(exitX, exitY - 1, CellType.END);
-        }
-    }
-
-    private void validateDimensions(int width, int height) {
-        if (width < 3 || height < 3) {
-            throw new IllegalArgumentException("Размеры лабиринта должны быть не менее 3 на 3");
-        }
-        if (width % 2 == 0 || height % 2 == 0) {
-            throw new IllegalArgumentException("Размеры лабиринта должны быть нечетными");
-        }
-    }
-
-    public static void printMaze(Maze maze) {
-        for (int y = 0; y < maze.height(); y++) {
-            for (int x = 0; x < maze.width(); x++) {
-                CellType cell = maze.getCell(x, y);
-                System.out.print(cell.getSymbol() + cell.getSymbol());
-            }
-            System.out.println();
-        }
-    }
 }
