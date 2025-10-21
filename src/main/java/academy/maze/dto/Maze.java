@@ -58,6 +58,10 @@ public record Maze(CellType[][] cells, int width, int height) {
         return x >= 0 && x < width && y >= 0 && y < height;
     }
 
+    public boolean isValidPosition(Point point) {
+        return point.x() >= 0 && point.x() < width && point.y() >= 0 && point.y() < height;
+    }
+
     private CellType[][] copyCell() {
         CellType[][] newCells = new CellType[height][width];
         for (int i = 0; i < height; i++) {
@@ -65,4 +69,5 @@ public record Maze(CellType[][] cells, int width, int height) {
         }
         return newCells;
     }
+
 }
