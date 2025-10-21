@@ -12,7 +12,6 @@ import static academy.maze.dto.Point.halfOfVal;
 import static academy.maze.dto.Point.sumOfVal;
 
 public class DFSGenerator implements Generator {
-    private static final Random random = new Random();
 
     @Override
     public Maze generate(int width, int height) {
