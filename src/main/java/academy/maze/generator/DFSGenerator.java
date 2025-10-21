@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import java.util.Stack;
 import static academy.maze.dto.Point.createPoint;
 import static academy.maze.dto.Point.halfOfVal;
 import static academy.maze.dto.Point.sumOfVal;
@@ -81,6 +80,16 @@ public class DFSGenerator implements Generator {
         }
         if (width % 2 == 0 || height % 2 == 0) {
             throw new IllegalArgumentException("Размеры лабиринта должны быть нечетными");
+        }
+    }
+
+    public static void printMaze(Maze maze) {
+        for (int y = 0; y < maze.height(); y++) {
+            for (int x = 0; x < maze.width(); x++) {
+                CellType cell = maze.getCell(x, y);
+                System.out.print(cell.getSymbol() + cell.getSymbol());
+            }
+            System.out.println();
         }
     }
 }
