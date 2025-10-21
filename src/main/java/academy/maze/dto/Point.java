@@ -10,6 +10,18 @@ import java.util.Objects;
  */
 public record Point(int x, int y) {
 
+    public static Point createPoint(int x, int y) {
+        return new Point(x, y);
+    }
+
+    public static Point sumOfVal(Point a, Point b) {
+        return new Point(a.x + b.x, a.y + b.y);
+    }
+
+    public static Point halfOfVal(Point p) {
+        return new Point(p.x / 2, p.y / 2);
+    }
+
     public Point add(Point other) {
         return new Point(x + other.x, y + other.y);
     }
