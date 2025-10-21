@@ -30,6 +30,10 @@ public record Maze(CellType[][] cells, int width, int height) {
         this(createEmptyMaze(width, height), width, height);
     }
 
+    public CellType getCell(Point point) {
+        return cells[point.x()][point.y()];
+    }
+
     private static CellType[][] createEmptyMaze (int width, int height) {
         CellType[][] cells = new CellType[height][width];
         for (int i = 0; i < height; i++) {
