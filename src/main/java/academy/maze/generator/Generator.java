@@ -18,7 +18,8 @@ public interface Generator {
      */
     Maze generate(int width, int height);
 
-    static final Random random = new Random();
+    Random random = new Random();
+
     Point[] DIRECTIONS = {
         new Point(0, -2), // вверх
         new Point(0, 2), // вниз
@@ -36,14 +37,9 @@ public interface Generator {
         }
     }
 
-    default void createEntranceAndExit(Maze maze) {
+    default void createStartAndEnd(Maze maze) {
         maze.setCell(1, 1, CellType.START);
-
-        int exitX = maze.width() - 2;
-        int exitY = maze.height() - 1;
-        if (exitX > 0 && exitY > 0) {
-            maze.setCell(exitX, exitY - 1, CellType.END);
-        }
+        maze.setCell(maze.width() - 2, maze.height() - 2, CellType.END);
     }
 
     static void validateDimensions(int width, int height) {
