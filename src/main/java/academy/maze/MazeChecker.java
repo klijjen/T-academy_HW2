@@ -31,7 +31,7 @@ public class MazeChecker {
             for (Point dir : directions) {
                 Point neighbor = sumOfVal(point, dir);
 
-                if (maze.isValidPosition(neighbor) && !visited[neighbor.x()][neighbor.y()] && maze.getCell(neighbor) == CellType.PATH) {
+                if (maze.isValidPosition(neighbor) && !visited[neighbor.x()][neighbor.y()] && maze.getCell(neighbor) != CellType.WALL) {
                     visited[neighbor.x()][neighbor.y()] = true;
                     queue.add(neighbor);
                 }
