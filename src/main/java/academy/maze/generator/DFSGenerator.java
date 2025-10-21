@@ -12,13 +12,6 @@ import static academy.maze.dto.Point.halfOfVal;
 import static academy.maze.dto.Point.sumOfVal;
 
 public class DFSGenerator implements Generator {
-    private static final Point[] DIRECTIONS = {
-        new Point(0, -2), // вверх
-        new Point(0, 2), // вниз
-        new Point(-2, 0), // влево
-        new Point(2, 0) // вправо
-    };
-
     private static final Random random = new Random();
 
     @Override
