@@ -3,6 +3,7 @@ package academy.maze.generator;
 import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
+import java.util.Random;
 
 /** Генератор лабиринта */
 public interface Generator {
@@ -17,6 +18,7 @@ public interface Generator {
      */
     Maze generate(int width, int height);
 
+    static final Random random = new Random();
     Point[] DIRECTIONS = {
         new Point(0, -2), // вверх
         new Point(0, 2), // вниз
