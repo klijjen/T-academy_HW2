@@ -63,14 +63,12 @@ public class DFSGenerator implements Generator {
     }
 
     private void createEntranceAndExit(Maze maze) {
-        maze.setCell(1, 0, CellType.PATH);
-        maze.setCell(1, 1, CellType.PATH);
+        maze.setCell(1, 1, CellType.START);
 
         int exitX = maze.width() - 2;
         int exitY = maze.height() - 1;
         if (exitX > 0 && exitY > 0) {
-            maze.setCell(exitX, exitY, CellType.PATH);
-            maze.setCell(exitX, exitY - 1, CellType.PATH);
+            maze.setCell(exitX, exitY - 1, CellType.END);
         }
     }
 
