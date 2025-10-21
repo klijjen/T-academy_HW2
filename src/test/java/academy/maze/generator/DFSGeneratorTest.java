@@ -1,0 +1,39 @@
+package academy.maze.generator;
+
+import academy.maze.dto.Maze;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import javax.swing.ListModel;
+import static academy.maze.MazeChecker.isMazeConnected;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DFSGeneratorTest {
+    private final DFSGenerator generator = new DFSGenerator();
+
+    @Test
+    @DisplayName("Должен создать лабиринт с корректными размерами")
+    void shouldGenerateMazeWithCorrectDimensions() {
+        int width = 11;
+        int height = 11;
+
+        Maze maze = generator.generate(11, 11);
+
+        assertNotNull(maze);
+        assertEquals(width, maze.width());
+        assertEquals(height, maze.height());
+    }
+
+    @Test
+    @DisplayName("Должен создать связанный лабиринт")
+    void shouldGenerateConnectedMaze() {
+        int width = 11;
+        int height = 11;
+
+        Maze maze = generator.generate(width, height);
+
+        assertTrue(isMazeConnected(maze));
+    }
+
+
+}
