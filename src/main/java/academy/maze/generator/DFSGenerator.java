@@ -18,12 +18,11 @@ public class DFSGenerator implements Generator {
         Generator.validateDimensions(width, height);
 
         Maze maze = new Maze(width, height);
-        int startX = 1;
-        int startY = 1;
+        Point start = createPoint(1, 1);
 
-        DFS(maze, createPoint(startX, startY), random);
+        DFS(maze, start, random);
 
-        createEntranceAndExit(maze);
+        createStartAndEnd(maze);
 
         return maze;
     }
