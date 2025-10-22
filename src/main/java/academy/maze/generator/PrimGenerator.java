@@ -2,6 +2,7 @@ package academy.maze.generator;
 
 import academy.maze.dto.CellType;
 import academy.maze.dto.Direction;
+import academy.maze.dto.Edge;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
 import java.util.ArrayList;
@@ -56,6 +57,4 @@ public class PrimGenerator implements GeneratorStrategy {
             }
         }
     }
-
-    private record Edge(Point cell, Point wall) {}
 }
