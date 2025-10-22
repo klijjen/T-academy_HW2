@@ -23,7 +23,8 @@ public class FrontierIterator implements FrontierIteratorInterface {
         this.maze = maze;
     }
 
-    private void addFrontiers(Point point) {
+    @Override
+    public void addFrontier(Point point) {
         for (Direction dir : Direction.values()) {
             Point cell = sumOfVal(point, dir.toPoint());
             Point wall = sumOfValAndHalf(point, dir.toPoint());
@@ -32,7 +33,7 @@ public class FrontierIterator implements FrontierIteratorInterface {
             }
         }
     }
-    
+
     @Override
     public boolean hasNext() {
         return !frontiers.isEmpty();
@@ -44,10 +45,5 @@ public class FrontierIterator implements FrontierIteratorInterface {
             throw new NoSuchElementException();
         }
         return frontiers.remove(random.nextInt(frontiers.size()));
-    }
-
-    @Override
-    public void addFrontier(Edge edge) {
-        frontiers.add(edge);
     }
 }
