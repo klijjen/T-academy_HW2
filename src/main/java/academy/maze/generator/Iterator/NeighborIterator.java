@@ -17,9 +17,9 @@ public class NeighborIterator implements NeighborIteratorInterface {
 
     public NeighborIterator(Point point, Maze maze, Random random) {
         this.neighbors = new ArrayList<>();
+        this.index = 0;
         initNeighbors(point, maze);
         Collections.shuffle(neighbors, random);
-        this.index = 0;
     }
 
     private void initNeighbors(Point point, Maze maze) {
@@ -41,7 +41,8 @@ public class NeighborIterator implements NeighborIteratorInterface {
         if (!hasNext()) {
             throw new NoSuchElementException();
         }
+        Point neighbor = neighbors.get(index);
         index++;
-        return neighbors.get(index);
+        return neighbor;
     }
 }
