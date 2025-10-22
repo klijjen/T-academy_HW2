@@ -5,9 +5,10 @@ import academy.maze.dto.Direction;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 /** Генератор лабиринта */
-public interface Generator {
+public interface GeneratorStrategy {
 
     /**
      * Генерирует лабиринт.
@@ -19,7 +20,7 @@ public interface Generator {
      */
     Maze generate(int width, int height);
 
-    Random random = new Random();
+    Random random = ThreadLocalRandom.current();
 
     default Direction[] getDirections() {
         return Direction.values();

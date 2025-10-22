@@ -12,7 +12,7 @@ import static academy.maze.dto.Point.sumOfValAndHalf;
 import static academy.maze.utils.MazeUtils.createStartAndEnd;
 import static academy.maze.utils.MazeUtils.validateDimensions;
 
-public class PrimGenerator implements Generator {
+public class PrimGenerator implements GeneratorStrategy {
 
     @Override
     public Maze generate(int width, int height) {

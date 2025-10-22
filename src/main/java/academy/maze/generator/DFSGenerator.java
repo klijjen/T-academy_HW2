@@ -14,7 +14,7 @@ import static academy.maze.dto.Point.sumOfVal;
 import static academy.maze.utils.MazeUtils.createStartAndEnd;
 import static academy.maze.utils.MazeUtils.validateDimensions;
 
-public class DFSGenerator implements Generator {
+public class DFSGenerator implements GeneratorStrategy {
 
     @Override
     public Maze generate(int width, int height) {
