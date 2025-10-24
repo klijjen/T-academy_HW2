@@ -1,6 +1,5 @@
 package academy.maze.solver.Iterator;
 
-import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
 import academy.maze.solver.Direction;
@@ -22,10 +21,14 @@ public class NeighborIterator implements NeighborIteratorInterface {
     private void initNeighbors(Point point, Maze maze) {
         for (Direction dir : Direction.values()) {
             Point neighbor = sumOfVal(point, dir.toPoint());
-            if (maze.isValidPosition(neighbor) && maze.getCell(neighbor).isPassable()) {
+            if (isValidNeighbor(neighbor, maze)) {
                 neighbors.add(neighbor);
             }
         }
+    }
+
+    private boolean isValidNeighbor(Point neighbor, Maze maze) {
+        return maze.isValidPosition(neighbor) && maze.getCell(neighbor).isPassable();
     }
 
     @Override

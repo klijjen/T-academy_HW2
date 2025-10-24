@@ -4,8 +4,6 @@ import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
 import academy.maze.generator.Direction;
-import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
 
 /** Решатель лабиринта */
 public interface SolverStrategy {
@@ -19,8 +17,6 @@ public interface SolverStrategy {
      * @return путь в лабиринте.
      */
     Path solve(Maze maze, Point start, Point end);
-
-    Random random = ThreadLocalRandom.current();
 
     default Direction[] getDirections() {
         return Direction.values();

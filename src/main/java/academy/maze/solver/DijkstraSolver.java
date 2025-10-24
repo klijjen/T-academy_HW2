@@ -3,6 +3,7 @@ package academy.maze.solver;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
+import academy.maze.solver.Iterator.NeighborIterator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -10,7 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
-import static academy.maze.dto.Point.sumOfVal;
 
 public class DijkstraSolver implements SolverStrategy {
     @Override
@@ -45,36 +45,25 @@ public class DijkstraSolver implements SolverStrategy {
                 break;
             }
 
-            for (Point neighbor : getNeighbors(point, maze)) {
-                int cost = 1;
-                int newDistance = curDistance + cost;
+            NeighborIterator neighborIterator = new NeighborIterator(point, maze);
 
-                if (newDistance < distances.getOrDefault(neighbor, Integer.MAX_VALUE)) {
-                    distances.put(neighbor, newDistance);
-                    previous.put(neighbor, point);
-                    queue.add(neighbor);
-                }
+            while (neighborIterator.hasNext()) {
+                Point neighbor = neighborIterator.next();
+                processNeighbor(point, neighbor, curDistance, distances, previous, queue);
             }
         }
 
         return buildPath(previous, start, end);
     }
 
-    private List<Point> getNeighbors(Point point, Maze maze) {
-        List<Point> neighbors = new ArrayList<>();
+    private void processNeighbor(Point current, Point neighbor, int currentDistance, Map<Point, Integer> distances, Map<Point, Point> previous, PriorityQueue<Point> queue) {
+        int newDistance = currentDistance + 1;
 
-        for (Direction dir : Direction.values()) {
-            Point neighbor = sumOfVal(point, dir.toPoint());
-            if (isValidNeighbor(neighbor, maze)) {
-                neighbors.add(neighbor);
-            }
+        if (newDistance < distances.getOrDefault(neighbor, Integer.MAX_VALUE)) {
+            distances.put(neighbor, newDistance);
+            previous.put(neighbor, current);
+            queue.add(neighbor);
         }
-
-        return neighbors;
-    }
-
-    private boolean isValidNeighbor(Point neighbor, Maze maze) {
-        return maze.isValidPosition(neighbor) && maze.getCell(neighbor).isPassable();
     }
 
     private Path buildPath(Map<Point, Point> previous, Point start, Point end) {
