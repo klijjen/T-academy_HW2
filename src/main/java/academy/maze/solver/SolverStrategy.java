@@ -1,11 +1,14 @@
-package academy.maze;
+package academy.maze.solver;
 
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
+import academy.maze.generator.Direction;
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 /** Решатель лабиринта */
-public interface Solver {
+public interface SolverStrategy {
 
     /**
      * Решение лабиринта. Если путь не найден, то возвращается путь с длиной 0.
@@ -16,4 +19,10 @@ public interface Solver {
      * @return путь в лабиринте.
      */
     Path solve(Maze maze, Point start, Point end);
+
+    Random random = ThreadLocalRandom.current();
+
+    default Direction[] getDirections() {
+        return Direction.values();
+    }
 }
