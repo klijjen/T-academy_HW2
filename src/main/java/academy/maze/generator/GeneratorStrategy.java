@@ -19,8 +19,4 @@ public interface GeneratorStrategy {
 
     Random random = ThreadLocalRandom.current();
 
-    default Direction[] getDirections() {
-        return Direction.values();
-    }
-
 }

@@ -16,13 +16,6 @@ public enum Direction {
         this.dy = dy;
     }
 
-    public int getDx() {
-        return dx;
-    }
-    public int getDy() {
-        return dy;
-    }
-
     public Point toPoint() {
         return new Point(dx, dy);
     }
