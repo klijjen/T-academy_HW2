@@ -3,7 +3,6 @@ package academy.maze.solver;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-import academy.maze.generator.Direction;
 
 /** Решатель лабиринта */
 public interface SolverStrategy {
