@@ -15,12 +15,7 @@ import static academy.maze.dto.Point.sumOfVal;
 public class DijkstraSolver implements SolverStrategy {
     @Override
     public Path solve(Maze maze, Point start, Point end) {
-        if (!maze.isValidPosition(start)) {
-            throw new IllegalArgumentException("Стартовая точка находится вне лабиринта");
-        }
-        if (!maze.isValidPosition(end)) {
-            throw new IllegalArgumentException("Конечная точка находится вне лабиринта");
-        }
+        validStartAndEnd(start, end, maze);
 
         if (!maze.getCell(start.x(), start.y()).isPassable() ||
             !maze.getCell(end.x(), end.y()).isPassable()) {
