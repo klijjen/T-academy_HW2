@@ -4,12 +4,11 @@ import academy.maze.dto.Maze;
 import academy.maze.dto.Node;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
+import academy.maze.solver.Iterator.NeighborIterator;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
-import static academy.maze.dto.Point.sumOfVal;
 
 public class AStarSolver implements SolverStrategy {
     @Override
@@ -22,7 +21,7 @@ public class AStarSolver implements SolverStrategy {
         }
 
         PriorityQueue<Node> openSet = new PriorityQueue<>();
-        Map<Point, Node> allNodes = new HashMap<>();;
+        Map<Point, Node> allNodes = new HashMap<>();
         Node startNode = new Node(start, null, 0, start.manhattanDistanceTo(end));
         openSet.add(startNode);
         allNodes.put(start, startNode);
@@ -34,43 +33,36 @@ public class AStarSolver implements SolverStrategy {
                 return reconstructPath(node);
             }
 
-            for (Point neighbor : getNeighbors(node.point(), maze)) {
-                double cost = node.gCost() + 1;
+            NeighborIterator neighborIterator = new NeighborIterator(node.point(), maze);
 
-                Node neighborNode = allNodes.get(neighbor);
-                if (neighborNode == null) {
-                    Node newNode = new Node(neighbor, node, cost, neighbor.manhattanDistanceTo(end));
-                    openSet.add(newNode);
-                    allNodes.put(neighbor, newNode);
-                }
-                else if (cost < neighborNode.gCost()) {
-                    Node updatedNode = new Node(neighbor, node, cost, neighborNode.hCost());
-
-                    openSet.remove(neighborNode);
-                    openSet.add(updatedNode);
-                    allNodes.put(neighbor, updatedNode);
-                }
+            while (neighborIterator.hasNext()) {
+                Point neighbor = neighborIterator.next();
+                processNeighbor(node, neighbor, end, openSet, allNodes);
             }
         }
 
         return Path.empty();
     }
 
-    private List<Point> getNeighbors(Point point, Maze maze) {
-        List<Point> neighbors = new ArrayList<>();
+    private void processNeighbor(Node currentNode, Point neighbor, Point end, PriorityQueue<Node> openSet, Map<Point, Node> allNodes) {
+        double tentativeCost = currentNode.gCost() + 1;
 
-        for (Direction dir : Direction.values()) {
-            Point neighbor = sumOfVal(point, dir.toPoint());
-            if (maze.isValidPosition(neighbor) && maze.getCell(neighbor.x(), neighbor.y()).isPassable()) {
-                neighbors.add(neighbor);
-            }
+        Node neighborNode = allNodes.get(neighbor);
+        if (neighborNode == null) {
+            Node newNode = new Node(neighbor, currentNode, tentativeCost, neighbor.manhattanDistanceTo(end));
+            openSet.add(newNode);
+            allNodes.put(neighbor, newNode);
         }
+        else if (tentativeCost < neighborNode.gCost()) {
+            Node updatedNode = new Node(neighbor, currentNode, tentativeCost, neighborNode.hCost());
 
-        return neighbors;
+            openSet.remove(neighborNode);
+            openSet.add(updatedNode);
+            allNodes.put(neighbor, updatedNode);
+        }
     }
-
     private Path reconstructPath(Node endNode) {
-        List<Point> path = new ArrayList<>();
+        java.util.List<Point> path = new ArrayList<>();
         Node node = endNode;
 
         while (node != null) {
