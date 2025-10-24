@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AStarSolverTest {
-    private final AStarSolver solver = new AStarSolver();
+    private final Solver solver = Solver.createAStarSolver();
 
     @Test
     @DisplayName("Должен найти один из кратчайших путей в лабиринте 3x3")

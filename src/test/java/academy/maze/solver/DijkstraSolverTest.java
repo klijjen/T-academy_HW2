@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DijkstraSolverTest {
-    private final DijkstraSolver solver = new DijkstraSolver();
+    private final Solver solver = Solver.createDijkstraSolver();
 
     @Test
     @DisplayName("Должен найти один из кратчайших путей в лабиринте 3x3")
