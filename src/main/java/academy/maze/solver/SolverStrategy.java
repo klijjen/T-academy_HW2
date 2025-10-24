@@ -25,4 +25,13 @@ public interface SolverStrategy {
     default Direction[] getDirections() {
         return Direction.values();
     }
+
+    default void validStartAndEnd(Point start, Point end, Maze maze) {
+        if (!maze.isValidPosition(start)) {
+            throw new IllegalArgumentException("Стартовая точка находится вне лабиринта");
+        }
+        if (!maze.isValidPosition(end)) {
+            throw new IllegalArgumentException("Конечная точка находится вне лабиринта");
+        }
+    }
 }
