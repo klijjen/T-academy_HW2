@@ -1,4 +1,6 @@
-package academy.maze.dto;
+package academy.maze.generator;
+
+import academy.maze.dto.Point;
 
 public enum Direction {
     UP(0, -2),
