@@ -9,7 +9,7 @@ import static academy.maze.utils.MazeUtils.printMaze;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DFSGeneratorTest {
-    private final Generator generator = new Generator(new DFSGenerator());
+    private final Generator generator = Generator.createDFSGenerator();
 
     @Test
     @DisplayName("Должен создать лабиринт с корректными размерами")

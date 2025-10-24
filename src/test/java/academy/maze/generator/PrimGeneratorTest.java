@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PrimGeneratorTest {
-    private final Generator generator = new Generator(new PrimGenerator());
+    private final Generator generator = Generator.createPrimGenerator();
 
     @Test
     @DisplayName("Должен создать лабиринт с корректными размерами")
