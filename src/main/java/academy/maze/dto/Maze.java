@@ -1,7 +1,5 @@
 package academy.maze.dto;
 
-import java.util.Arrays;
-
 /**
  * Лабиринт.
  *
