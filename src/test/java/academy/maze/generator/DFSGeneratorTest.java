@@ -5,7 +5,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static academy.maze.utils.MazeChecker.isMazeConnected;
-import static academy.maze.utils.MazeUtils.printMaze;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DFSGeneratorTest {
@@ -31,7 +30,6 @@ public class DFSGeneratorTest {
         int height = 11;
 
         Maze maze = generator.generate(width, height);
-        printMaze(maze);
 
         assertTrue(isMazeConnected(maze));
     }
