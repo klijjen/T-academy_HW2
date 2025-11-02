@@ -75,7 +75,6 @@ public class GeneratorCommand implements Callable<Integer> {
      * Основной метод выполнения команды генерации лабиринта.
      *
      * @return 0 в случае успеха, 1 в случае ошибки
-     * @throws Exception при возникновении ошибок генерации или валидации
      *
      * Обработка ошибок:
      * - Некорректные размеры: IllegalArgumentException
@@ -84,7 +83,7 @@ public class GeneratorCommand implements Callable<Integer> {
      * - Некорректные координаты точек: IllegalArgumentException
      */
     @Override
-    public Integer call() throws Exception {
+    public Integer call() {
         try {
             Utils.validateInput(width, height, algorithm, true);
 

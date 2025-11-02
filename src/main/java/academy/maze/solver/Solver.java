@@ -21,15 +21,6 @@ public class Solver {
     }
 
     /**
-     * Устанавливает стратегию решения лабиринта.
-     *
-     * @param strategy стратегия решения лабиринта
-     */
-    public void setStrategy(SolverStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    /**
      * Решает лабиринт с использованием текущей стратегии.
      *
      * @param maze лабиринт для решения

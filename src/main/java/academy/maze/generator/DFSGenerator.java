@@ -4,7 +4,6 @@ import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
 import academy.maze.solver.Direction;
-import academy.maze.utils.Utils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;

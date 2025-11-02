@@ -8,7 +8,6 @@ import academy.maze.solver.Iterator.NeighborIterator;
 import java.util.*;
 import static academy.maze.solver.SolverUtils.buildPath;
 import static academy.maze.solver.SolverUtils.validateInput;
-import static academy.maze.utils.Utils.validateStartAndEnd;
 
 /**
  * Реализация алгоритма BFS для решения лабиринтов.

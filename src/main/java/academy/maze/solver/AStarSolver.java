@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
 import static academy.maze.solver.SolverUtils.validateInput;
-import static academy.maze.utils.Utils.validateStartAndEnd;
 
 /**
  * Реализация алгоритма A* для решения лабиринтов.

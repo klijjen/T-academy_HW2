@@ -81,7 +81,6 @@ public class SolverCommand implements Callable<Integer> {
      * Основной метод выполнения команды решения лабиринта.
      *
      * @return 0 в случае успешного нахождения пути, 1 в случае ошибки или если путь не найден
-     * @throws Exception при возникновении ошибок загрузки, валидации или решения
      *
      * Обработка ошибок:
      * - Некорректный формат файла: IllegalArgumentException
@@ -90,7 +89,7 @@ public class SolverCommand implements Callable<Integer> {
      * - Ошибки чтения файла: IOException
      */
     @Override
-    public Integer call() throws Exception {
+    public Integer call() {
         try {
             Point start = parsePoint(startPoint);
             Point end = parsePoint(endPoint);

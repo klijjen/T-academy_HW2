@@ -9,7 +9,6 @@ import academy.maze.dto.Path;
  */
 public class MazeOutputService {
     private final boolean useUnicode;
-    private final MazeVisualizer visualizer;
 
     /**
      * Создает сервис вывода с указанными настройками.
@@ -18,7 +17,7 @@ public class MazeOutputService {
      */
     public MazeOutputService(boolean useUnicode) {
         this.useUnicode = useUnicode;
-        this.visualizer = new MazeVisualizer(useUnicode);
+        MazeVisualizer visualizer = new MazeVisualizer(useUnicode);
     }
 
     /**

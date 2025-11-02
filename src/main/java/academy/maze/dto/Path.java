@@ -30,15 +30,6 @@ public record Path(List<Point> points) {
     }
 
     /**
-     * Возвращает длину пути (количество точек).
-     *
-     * @return количество точек в пути
-     */
-    public int length() {
-        return points.size();
-    }
-
-    /**
      * Возвращает начальную точку пути.
      *
      * @return первая точка пути
