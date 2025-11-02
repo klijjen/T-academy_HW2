@@ -8,6 +8,7 @@ import academy.maze.utils.MazeOutputService;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
+import java.io.IOException;
 import java.util.concurrent.Callable;
 import static academy.maze.solver.Solver.createSolver;
 import static academy.maze.utils.MazeInputService.loadMaze;
@@ -138,7 +139,7 @@ public class SolverCommand implements Callable<Integer> {
      * @param end конечная точка
      * @return 0 если путь найден, 1 если путь не найден
      */
-    private int handleSolution(Maze maze, Path solution, Point start, Point end) {
+    private int handleSolution(Maze maze, Path solution, Point start, Point end) throws IOException {
         if (solution.isEmpty()) {
             System.out.println("No path found from " + start + " to " + end);
             return 1;
@@ -153,12 +154,14 @@ public class SolverCommand implements Callable<Integer> {
      * @param maze исходный лабиринт
      * @param solution найденный путь
      */
-    private void outputSolution(Maze maze, Path solution) {
+    private void outputSolution(Maze maze, Path solution) throws IOException {
+        MazeOutputService outputService = new MazeOutputService(useUnicode);
+
         if (outputFile != null) {
-            MazeOutputService.outputMazeWithSolution(maze, solution, useUnicode, outputFile);
+            outputService.outputWithSolution(maze, solution, outputFile);
         }
         else {
-            MazeOutputService.outputMazeWithSolution(maze, solution, useUnicode);
+            outputService.outputWithSolution(maze, solution, null);
         }
     }
 }

@@ -3,12 +3,15 @@ package academy.maze.utils;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 
+import java.io.IOException;
+
 /**
- * Сервис для вывода лабиринтов в консоль или файл.
- * Предоставляет гибкий интерфейс для отображения и сохранения лабиринтов и их решений.
+ * Фасад для вывода лабиринтов в разные места назначения.
+ * Предоставляет унифицированный интерфейс для отображения лабиринтов в консоль или сохранения в файлы.
  */
 public class MazeOutputService {
-    private final boolean useUnicode;
+    private final MazeConsoleService consoleService;
+    private final MazeFileService fileService;
 
     /**
      * Создает сервис вывода с указанными настройками.
@@ -16,79 +19,41 @@ public class MazeOutputService {
      * @param useUnicode использовать Unicode символы для отображения
      */
     public MazeOutputService(boolean useUnicode) {
-        this.useUnicode = useUnicode;
+        this.consoleService = new MazeConsoleService(useUnicode);
+        this.fileService = new MazeFileService(useUnicode);
     }
 
     /**
      * Выводит лабиринт в консоль или сохраняет в файл.
+     * Если указан файл - сохраняет лабиринт в файл, иначе выводит в консоль.
      *
      * @param maze лабиринт для вывода
      * @param outputFile путь к файлу для сохранения (null для вывода в консоль)
+     * @throws IOException если произошла ошибка ввода-вывода при сохранении в файл
      */
-    public void outputMaze(Maze maze, String outputFile) {
+    public void output(Maze maze, String outputFile) throws IOException {
         if (outputFile != null) {
-            MazeFileManager.saveMaze(maze, outputFile, useUnicode);
+            fileService.saveMaze(maze, outputFile);
         } else {
-            new MazeVisualizer(useUnicode).displayMaze(maze);
+            consoleService.display(maze);
         }
     }
 
     /**
      * Выводит лабиринт с решением в консоль или сохраняет в файл.
+     * Если указан файл - сохраняет лабиринт с решением в файл, иначе выводит в консоль.
      *
      * @param maze лабиринт для вывода
      * @param solution путь решения для отображения
      * @param outputFile путь к файлу для сохранения (null для вывода в консоль)
+     * @throws IOException если произошла ошибка ввода-вывода при сохранении в файл
      */
-    public void outputMazeWithSolution(Maze maze, Path solution, String outputFile) {
+    public void outputWithSolution(Maze maze, Path solution, String outputFile) throws IOException {
         if (outputFile != null) {
-            MazeFileManager.saveSolution(maze, solution, outputFile, useUnicode);
-        } else {
-            new MazeVisualizer(useUnicode).displayMaze(maze, solution);
+            fileService.saveSolution(maze, solution, outputFile);
         }
-    }
-
-    /**
-     * Выводит лабиринт в консоль или сохраняет в файл (статический метод).
-     *
-     * @param maze лабиринт для вывода
-     * @param useUnicode использовать Unicode символы
-     * @param outputFile путь к файлу для сохранения (null для вывода в консоль)
-     */
-    public static void outputMaze(Maze maze, boolean useUnicode, String outputFile) {
-        new MazeOutputService(useUnicode).outputMaze(maze, outputFile);
-    }
-
-    /**
-     * Выводит лабиринт с решением в консоль или сохраняет в файл (статический метод).
-     *
-     * @param maze лабиринт для вывода
-     * @param solution путь решения для отображения
-     * @param useUnicode использовать Unicode символы
-     * @param outputFile путь к файлу для сохранения (null для вывода в консоль)
-     */
-    public static void outputMazeWithSolution(Maze maze, Path solution, boolean useUnicode, String outputFile) {
-        new MazeOutputService(useUnicode).outputMazeWithSolution(maze, solution, outputFile);
-    }
-
-    /**
-     * Отображает лабиринт в консоли (статический метод).
-     *
-     * @param maze лабиринт для отображения
-     * @param useUnicode использовать Unicode символы
-     */
-    public static void outputMaze(Maze maze, boolean useUnicode) {
-        outputMaze(maze, useUnicode, null);
-    }
-
-    /**
-     * Отображает лабиринт с решением в консоли (статический метод).
-     *
-     * @param maze лабиринт для отображения
-     * @param solution путь решения для отображения
-     * @param useUnicode использовать Unicode символы
-     */
-    public static void outputMazeWithSolution(Maze maze, Path solution, boolean useUnicode) {
-        outputMazeWithSolution(maze, solution, useUnicode, null);
+        else {
+            consoleService.displayWithSolution(maze, solution);
+        }
     }
 }

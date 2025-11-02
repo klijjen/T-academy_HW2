@@ -7,6 +7,7 @@ import academy.maze.utils.Utils;
 
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
+import java.io.IOException;
 import java.util.concurrent.Callable;
 import static academy.maze.generator.Generator.createGenerator;
 
@@ -111,13 +112,16 @@ public class GeneratorCommand implements Callable<Integer> {
      * Флаг useUnicode определяет набор символов для отображения:
      * - true: Unicode символы
      * - false: ASCII символы
+     *
+     * @throws IOException если произошла ошибка ввода-вывода при сохранении в файл
      */
-    private void outputMaze(Maze maze) {
+    private void outputMaze(Maze maze) throws IOException {
+        MazeOutputService outputService = new MazeOutputService(useUnicode);
         if (outputFile != null) {
-            MazeOutputService.outputMaze(maze, useUnicode, outputFile);
+            outputService.output(maze, outputFile);
         }
         else {
-            MazeOutputService.outputMaze(maze, useUnicode);
+            outputService.output(maze, null);
         }
     }
 

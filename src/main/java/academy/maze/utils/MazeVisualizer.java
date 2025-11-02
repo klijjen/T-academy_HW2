@@ -4,12 +4,12 @@ import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-import java.io.PrintWriter;
+
 import static academy.maze.dto.Maze.copy;
 import static academy.maze.utils.Utils.createStartAndEnd;
 
 /**
- * Визуализатор лабиринтов для отображения в консоли и сохранения в файлы.
+ * Визуализатор лабиринтов. Преобразует лабиринты в строковое представление.
  * Поддерживает как ASCII, так и Unicode символы для отображения.
  */
 public class MazeVisualizer {
@@ -25,51 +25,41 @@ public class MazeVisualizer {
     }
 
     /**
-     * Отображает лабиринт в консоли.
+     * Возвращает строковое представление лабиринта.
+     * Преобразует лабиринт в текстовую строку для отображения или сохранения.
      *
-     * @param maze лабиринт для отображения
+     * @param maze лабиринт для визуализации
+     * @return строковое представление лабиринта
      */
-    public void displayMaze(Maze maze) {
-        displayMaze(maze, Path.empty());
+    public String visualize(Maze maze) {
+        return visualize(maze, Path.empty());
     }
 
     /**
-     * Отображает лабиринт с решением в консоли.
+     * Возвращает строковое представление лабиринта с решением.
+     * Преобразует лабиринт с путем решения в текстовую строку для отображения или сохранения.
      *
-     * @param maze лабиринт для отображения
-     * @param path путь решения для визуализации
+     * @param maze лабиринт для визуализации
+     * @param path путь решения для отображения
+     * @return строковое представление лабиринта с решением
      */
-    public void displayMaze(Maze maze, Path path) {
-        printMazeToConsole(createSolutionMaze(maze, path));
-    }
+    public String visualize(Maze maze, Path path) {
+        Maze displayMaze = createSolutionMaze(maze, path);
+        StringBuilder sb = new StringBuilder();
 
-    /**
-     * Сохраняет лабиринт в файл.
-     *
-     * @param maze лабиринт для сохранения
-     * @param filename имя файла для сохранения
-     */
-    public void saveMazeToFile(Maze maze, String filename) {
-        saveMazeToFile(maze, Path.empty(), filename);
-    }
-
-    /**
-     * Сохраняет лабиринт с решением в файл.
-     *
-     * @param maze лабиринт для сохранения
-     * @param path путь решения для визуализации
-     * @param filename имя файла для сохранения
-     */
-    public void saveMazeToFile(Maze maze, Path path, String filename) {
-        try (PrintWriter writer = new PrintWriter(filename)) {
-            printMazeToWriter(createSolutionMaze(maze, path), writer);
-        } catch (Exception e) {
-            throw new RuntimeException("Error saving maze to file: " + filename, e);
+        for (int y = 0; y < displayMaze.height(); y++) {
+            for (int x = 0; x < displayMaze.width(); x++) {
+                sb.append(getSymbol(displayMaze.getCell(x, y)));
+            }
+            sb.append("\n");
         }
+        return sb.toString();
     }
 
     /**
      * Создает копию лабиринта с визуализацией пути решения.
+     * Для маленьких лабиринтов (3x3 и меньше) устанавливает центральную точку как путь.
+     * Для больших лабиринтов отображает полный путь решения с выделением начальной и конечной точек.
      *
      * @param maze исходный лабиринт
      * @param path путь решения для визуализации
@@ -101,41 +91,12 @@ public class MazeVisualizer {
     }
 
     /**
-     * Выводит лабиринт в консоль.
-     *
-     * @param maze лабиринт для вывода
-     */
-    private void printMazeToConsole(Maze maze) {
-        for (int y = 0; y < maze.height(); y++) {
-            for (int x = 0; x < maze.width(); x++) {
-                CellType cell = maze.getCell(x, y);
-                System.out.print(getSymbol(cell));
-            }
-            System.out.println();
-        }
-    }
-
-    /**
-     * Записывает лабиринт в файл через PrintWriter.
-     *
-     * @param maze лабиринт для записи
-     * @param writer писатель для вывода
-     */
-    private void printMazeToWriter(Maze maze, PrintWriter writer) {
-        for (int y = 0; y < maze.height(); y++) {
-            for (int x = 0; x < maze.width(); x++) {
-                CellType cell = maze.getCell(x, y);
-                writer.print(getSymbol(cell));
-            }
-            writer.println();
-        }
-    }
-
-    /**
      * Возвращает символ для отображения типа ячейки.
+     * В зависимости от настроек использует либо Unicode символы, либо ASCII символы.
      *
      * @param cellType тип ячейки
      * @return символ для отображения
+     * @throws IllegalStateException если для типа ячейки не определен символ отображения
      */
     private String getSymbol(CellType cellType) {
         if (useUnicode) {
