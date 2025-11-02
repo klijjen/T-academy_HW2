@@ -1,0 +1,1 @@
+Maze dimensions must be >= 1

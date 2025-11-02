@@ -6,4 +6,6 @@ WORKDIR /app
 USER nobody
 COPY target/project-1.0.jar .
 
+#ENTRYPOINT ["java", "-jar", "maze-app.jar"]
 ENTRYPOINT ["java", "-cp", "project-1.0.jar", "academy.Application"]
+

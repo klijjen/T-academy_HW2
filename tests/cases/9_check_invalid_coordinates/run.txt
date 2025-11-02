@@ -1,0 +1,1 @@
+docker run -u root -v ./tests:/tests:rw -i app solve -a=astar -s=10,10 -e=1,1 --file=/tests/cases/9_check_invalid_coordinates/maze.txt

@@ -1,0 +1,1 @@
+No path found from Point {1, 1} to Point {5, 5}

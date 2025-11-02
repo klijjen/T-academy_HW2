@@ -1,0 +1,1 @@
+docker run -u root -v ./tests:/tests:rw -i app solve -a dijkstra -f /tests/cases/11_check_unicode_file/maze.txt -s 1,1 -e 5,5 -o /tests/tmp/11_check_unicode_file.txt -u

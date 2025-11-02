@@ -1,0 +1,1 @@
+Start point Point {10, 10} is outside maze boundaries

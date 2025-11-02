@@ -1,0 +1,11 @@
+Missing required option: '--height=<height>'
+Usage: maze-app generate [-u] -a=<algorithm> -h=<height> [-o=<outputFile>]
+                         -w=<width>
+Generate a maze with specified algorithm and dimensions.
+  -a, --algorithm=<algorithm>
+                          Generation algorithm: dfs, prim, wilson
+  -h, --height=<height>   Maze height
+  -o, --output=<outputFile>
+                          Output file path
+  -u, --unicode           Use Unicode
+  -w, --width=<width>     Maze width

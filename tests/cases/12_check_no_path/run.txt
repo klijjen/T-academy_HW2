@@ -1,0 +1,1 @@
+docker run -u root -v ./tests:/tests:rw -i app solve --algorithm=dijkstra --file=/tests/cases/12_check_no_path/maze.txt --start=1,1 --end=5,5 --output=/tests/tmp/10.txt
