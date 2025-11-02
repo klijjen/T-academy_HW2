@@ -9,7 +9,7 @@ import academy.maze.dto.Point;
  * Предоставляет единый интерфейс для решения лабиринтов различными алгоритмами.
  */
 public class Solver {
-    private SolverStrategy strategy;
+    private final SolverStrategy strategy;
 
     /**
      * Создает решатель с указанной стратегией.

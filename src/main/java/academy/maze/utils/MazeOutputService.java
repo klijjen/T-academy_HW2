@@ -17,7 +17,6 @@ public class MazeOutputService {
      */
     public MazeOutputService(boolean useUnicode) {
         this.useUnicode = useUnicode;
-        MazeVisualizer visualizer = new MazeVisualizer(useUnicode);
     }
 
     /**
